@@ -12,7 +12,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
       line-height: 1.6;
       color: #1f2937;
       background-color: #f8fafc;
@@ -21,8 +21,42 @@
     header {
       background: linear-gradient(135deg, #b91c1c 0%, #ea580c 100%);
       color: #ffffff;
-      padding: 3.5rem 1.5rem;
+      padding: 1.25rem 1.5rem 3.5rem;
       text-align: center;
+      position: relative;
+    }
+
+    .top-bar {
+      max-width: 1050px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: #ffffff;
+      border: none;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: #b91c1c;
     }
 
     .badge {
@@ -46,7 +80,7 @@
     }
 
     header p {
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto 1.75rem;
       font-size: 1.05rem;
       color: #ffedd5;
@@ -82,6 +116,12 @@
     .btn-whatsapp {
       background: #16a34a;
       color: #ffffff;
+    }
+
+    .btn-maps {
+      background: #ea580c;
+      color: #ffffff;
+      margin-top: 1rem;
     }
 
     main {
@@ -157,8 +197,8 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
       margin-top: 1.5rem;
       text-align: left;
     }
@@ -173,7 +213,7 @@
     .contact-item strong {
       display: block;
       color: #b91c1c;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
       font-size: 0.9rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -188,6 +228,28 @@
     .contact-item a:hover {
       text-decoration: underline;
       color: #ea580c;
+    }
+
+    .holiday-note {
+      display: inline-block;
+      margin-top: 0.35rem;
+      color: #b91c1c;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .map-wrapper {
+      margin-top: 2rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 320px;
+      border: 0;
+      display: block;
     }
 
     footer {
@@ -212,94 +274,210 @@
 <body>
 
   <header>
-    <div class="badge">A.P.S.R.T.C &amp; IRCTC Authorised Agent</div>
-    <h1>A.S ONLINE SERVICES</h1>
-    <p>Your trusted center in Kadiri for travel bookings, government document applications, Aadhaar ATM services, and printing.</p>
+    <div class="top-bar">
+      <div class="lang-toggle" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" id="btn-en" onclick="setLanguage('en')">English</button>
+        <button type="button" class="lang-btn" id="btn-te" onclick="setLanguage('te')">తెలుగు</button>
+      </div>
+    </div>
+
+    <div class="badge" data-i18n="badge">A.P.S.R.T.C &amp; IRCTC Authorised Agent</div>
+    <h1 data-i18n="title">A.S ONLINE SERVICES</h1>
+    <p data-i18n="tagline">Your trusted center in Kadiri for travel bookings, government document applications, Aadhaar ATM services, and printing.</p>
     <div class="cta-group">
-      <a href="tel:+918886182929" class="btn btn-primary">Call: 88861 82929</a>
-      <a href="https://wa.me/918886182929" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Us</a>
+      <a href="tel:+918886182929" class="btn btn-primary" data-i18n="callBtn">Call: 88861 82929</a>
+      <a href="https://wa.me/918886182929" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-i18n="whatsappBtn">WhatsApp Us</a>
     </div>
   </header>
 
   <main>
     <section id="services">
-      <h2>Our Services</h2>
-      <p class="section-subtitle">Fast, reliable assistance for all your daily online and travel needs.</p>
+      <h2 data-i18n="servicesHeading">Our Services</h2>
+      <p class="section-subtitle" data-i18n="servicesSub">Fast, reliable assistance for all your daily online and travel needs.</p>
 
       <div class="services-grid">
         <div class="card">
-          <h3>Travel &amp; Ticket Booking</h3>
+          <h3 data-i18n="catTravel">Travel &amp; Ticket Booking</h3>
           <ul>
-            <li>A.P.S.R.T.C &amp; Private Bus Tickets</li>
-            <li>IRCTC Train Ticket Booking</li>
-            <li>Domestic &amp; International Flight Tickets</li>
+            <li data-i18n="srvBus">A.P.S.R.T.C &amp; Private Bus Tickets</li>
+            <li data-i18n="srvTrain">IRCTC Train Ticket Booking</li>
+            <li data-i18n="srvFlight">Domestic &amp; International Flight Tickets</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3>Temple &amp; Devotional Bookings</h3>
+          <h3 data-i18n="catTemple">Temple &amp; Devotional Bookings</h3>
           <ul>
-            <li>TTD (Tirumala) Darshan &amp; Ticket Booking</li>
-            <li>Devotional Temple Tickets Booking</li>
+            <li data-i18n="srvTtd">TTD (Tirumala) Darshan &amp; Ticket Booking</li>
+            <li data-i18n="srvTemple">Devotional Temple Tickets Booking</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3>Government &amp; ID Services</h3>
+          <h3 data-i18n="catGovt">Government &amp; ID Services</h3>
           <ul>
-            <li>PAN Card Services (New &amp; Updates)</li>
-            <li>Voter ID Card Application</li>
-            <li>Passport Seva Assistance</li>
+            <li data-i18n="srvPan">PAN Card Services (New &amp; Updates)</li>
+            <li data-i18n="srvVoter">Voter ID Card Application</li>
+            <li data-i18n="srvPassport">Passport Seva Assistance</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3>Banking &amp; Bill Payments</h3>
+          <h3 data-i18n="catBank">Banking &amp; Bill Payments</h3>
           <ul>
-            <li>Aadhaar-Based ATM Services (AePS)</li>
-            <li>All Types of Utility &amp; Bill Payments</li>
+            <li data-i18n="srvAeps">Aadhaar-Based ATM Services (AePS)</li>
+            <li data-i18n="srvBills">All Types of Utility &amp; Bill Payments</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3>Printing &amp; Documentation</h3>
+          <h3 data-i18n="catPrint">Printing &amp; Documentation</h3>
           <ul>
-            <li>Xerox (Photocopy)</li>
-            <li>Document Lamination</li>
-            <li>Online Printing Services</li>
+            <li data-i18n="srvXerox">Xerox (Photocopy)</li>
+            <li data-i18n="srvLamination">Document Lamination</li>
+            <li data-i18n="srvPrint">Online Printing Services</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section id="contact" class="contact-box">
-      <h2>Visit or Contact Us</h2>
-      <p>Drop by our shop or call us directly for inquiries and required documents.</p>
+      <h2 data-i18n="contactHeading">Visit or Contact Us</h2>
+      <p data-i18n="contactSub">Drop by our shop or call us directly for inquiries and required documents.</p>
 
       <div class="contact-grid">
         <div class="contact-item">
-          <strong>Address</strong>
-          <a href="https://www.google.com/maps/search/?api=1&query=11-207+Car+Street+Kadiri" target="_blank" rel="noopener noreferrer">
-            11-207, Car Street,<br />Kadiri, Andhra Pradesh
+          <strong data-i18n="labelAddress">Address</strong>
+          <a href="https://maps.app.goo.gl/AYEHPrUZyY5JuEK29" target="_blank" rel="noopener noreferrer" data-i18n="addressText">
+            Maruchi Coffee Building, 11-207, Car Street (Teru Bazar), Kadiri, Andhra Pradesh 515591
           </a>
         </div>
 
         <div class="contact-item">
-          <strong>Phone &amp; WhatsApp</strong>
-          <a href="tel:+918886182929">+91 88861 82929</a>
+          <strong data-i18n="labelTimings">Shop Timings</strong>
+          <div data-i18n="timingsOpen">Everyday: 10:00 AM – 7:00 PM</div>
+          <span class="holiday-note" data-i18n="timingsHoliday">Tuesday: Holiday</span>
         </div>
 
         <div class="contact-item">
-          <strong>Authorised Agent</strong>
-          <span>A.P.S.R.T.C &amp; IRCTC</span>
+          <strong data-i18n="labelPhone">Phone &amp; WhatsApp</strong>
+          <a href="tel:+918886182929">+91 88861 82929</a>
         </div>
       </div>
+
+      <div class="map-wrapper">
+        <iframe
+          title="A.S Online Services Location Map"
+          src="https://maps.google.com/maps?q=As+online+services,11-207,teru+bazar,Revenue+Colony,Kadiri,Andhra+Pradesh+515591&t=&z=17&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <a href="https://maps.app.goo.gl/AYEHPrUZyY5JuEK29" target="_blank" rel="noopener noreferrer" class="btn btn-maps" data-i18n="mapsBtn">
+        Open in Google Maps
+      </a>
     </section>
   </main>
 
-  <footer>
+  <footer data-i18n="footer">
     &copy; 2027 A.S Online Services, Kadiri. All rights reserved.
   </footer>
+
+  <script>
+    const translations = {
+      en: {
+        badge: "A.P.S.R.T.C & IRCTC Authorised Agent",
+        title: "A.S ONLINE SERVICES",
+        tagline: "Your trusted center in Kadiri for travel bookings, government document applications, Aadhaar ATM services, and printing.",
+        callBtn: "Call: 88861 82929",
+        whatsappBtn: "WhatsApp Us",
+        servicesHeading: "Our Services",
+        servicesSub: "Fast, reliable assistance for all your daily online and travel needs.",
+        catTravel: "Travel & Ticket Booking",
+        srvBus: "A.P.S.R.T.C & Private Bus Tickets",
+        srvTrain: "IRCTC Train Ticket Booking",
+        srvFlight: "Domestic & International Flight Tickets",
+        catTemple: "Temple & Devotional Bookings",
+        srvTtd: "TTD (Tirumala) Darshan & Ticket Booking",
+        srvTemple: "Devotional Temple Tickets Booking",
+        catGovt: "Government & ID Services",
+        srvPan: "PAN Card Services (New & Updates)",
+        srvVoter: "Voter ID Card Application",
+        srvPassport: "Passport Seva Assistance",
+        catBank: "Banking & Bill Payments",
+        srvAeps: "Aadhaar-Based ATM Services (AePS)",
+        srvBills: "All Types of Utility & Bill Payments",
+        catPrint: "Printing & Documentation",
+        srvXerox: "Xerox (Photocopy)",
+        srvLamination: "Document Lamination",
+        srvPrint: "Online Printing Services",
+        contactHeading: "Visit or Contact Us",
+        contactSub: "Drop by our shop or call us directly for inquiries and required documents.",
+        labelAddress: "Address",
+        addressText: "Maruchi Coffee Building, 11-207, Car Street (Teru Bazar), Kadiri, Andhra Pradesh 515591",
+        labelTimings: "Shop Timings",
+        timingsOpen: "Everyday: 10:00 AM – 7:00 PM",
+        timingsHoliday: "Tuesday: Holiday",
+        labelPhone: "Phone & WhatsApp",
+        mapsBtn: "Open in Google Maps",
+        footer: "© 2027 A.S Online Services, Kadiri. All rights reserved."
+      },
+      te: {
+        badge: "A.P.S.R.T.C & IRCTC అధీకృత ఏజెంట్",
+        title: "A.S ఆన్‌లైన్ సర్వీసెస్",
+        tagline: "కదిరిలో ప్రయాణ టిక్కెట్లు, ప్రభుత్వ పత్రాల దరఖాస్తులు, ఆధార్ ATM సేవలు మరియు ప్రింటింగ్ కోసం మీ నమ్మకమైన కేంద్రం.",
+        callBtn: "కాల్ చేయండి: 88861 82929",
+        whatsappBtn: "వాట్సాప్ చేయండి",
+        servicesHeading: "మా సేవలు",
+        servicesSub: "మీ రోజువారీ ఆన్‌లైన్ మరియు ప్రయాణ అవసరాలకు వేగవంతమైన, నమ్మకమైన సేవలు.",
+        catTravel: "ప్రయాణ & టికెట్ బుకింగ్",
+        srvBus: "A.P.S.R.T.C & ప్రైవేట్ బస్సు టిక్కెట్లు",
+        srvTrain: "IRCTC రైలు టికెట్ బుకింగ్",
+        srvFlight: "దేశీయ & అంతర్జాతీయ విమాన టిక్కెట్లు",
+        catTemple: "దేవాలయ & భక్తి టికెట్ బుకింగ్",
+        srvTtd: "TTD (తిరుమల) దర్శనం & టికెట్ బుకింగ్",
+        srvTemple: "ఇతర దేవాలయాల దర్శన టికెట్ బుకింగ్",
+        catGovt: "ప్రభుత్వ & గుర్తింపు కార్డు సేవలు",
+        srvPan: "పాన్ (PAN) కార్డు సేవలు (కొత్తవి & మార్పులు)",
+        srvVoter: "ఓటర్ ఐడి (Voter ID) కార్డు దరఖాస్తు",
+        srvPassport: "పాస్‌పోర్ట్ సేవా సహాయం",
+        catBank: "బ్యాంకింగ్ & బిల్లు చెల్లింపులు",
+        srvAeps: "ఆధార్ ఆధారిత ATM సేవలు (AePS)",
+        srvBills: "అన్ని రకాల యుటిలిటీ & బిల్లు చెల్లింపులు",
+        catPrint: "ప్రింటింగ్ & డాక్యుమెంటేషన్",
+        srvXerox: "జిరాక్స్ (ఫోటోకాపీ)",
+        srvLamination: "డాక్యుమెంట్ లామినేషన్",
+        srvPrint: "ఆన్‌లైన్ ప్రింటింగ్ సేవలు",
+        contactHeading: "మమ్మల్ని సంప్రదించండి",
+        contactSub: "విచారణలు మరియు అవసరమైన పత్రాల కోసం మా షాపును సందర్శించండి లేదా నేరుగా కాల్ చేయండి.",
+        labelAddress: "చిరునామా",
+        addressText: "మారుచి కాఫీ బిల్డింగ్, 11-207, కార్ స్ట్రీట్ (తేరు బజార్), కదిరి, ఆంధ్రప్రదేశ్ 515591",
+        labelTimings: "షాప్ సమయాలు",
+        timingsOpen: "ప్రతిరోజూ: ఉదయం 10:00 – రాత్రి 7:00",
+        timingsHoliday: "మంగళవారం: సెలవు",
+        labelPhone: "ఫోన్ & వాట్సాప్",
+        mapsBtn: "గూగుల్ మ్యాప్స్‌లో చూడండి",
+        footer: "© 2027 A.S ఆన్‌లైన్ సర్వీసెస్, కదిరి. సర్వ హక్కులు ప్రత్యేకించబడినవి."
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-te").classList.toggle("active", lang === "te");
+      localStorage.setItem("siteLang", lang);
+    }
+
+    const savedLang = localStorage.getItem("siteLang") || "en";
+    setLanguage(savedLang);
+  </script>
 
 </body>
 </html>
